@@ -1,0 +1,85 @@
+.bdt-root {
+  flex:1; min-width:0; height:100%; display:flex; align-items:center;
+  position:relative; background:var(--soft); color:var(--muted);
+  font-size:.875rem; line-height:1.3;
+}
+.bdt-root button,.bdt-root a{display:flex;align-items:center;gap:7px}
+.bdt-root button{justify-content:center}
+.bdt-root svg{width:16px;height:16px;flex-shrink:0;stroke-width:1.8}
+.bdt-root :is(a,button):focus-visible{outline:2px solid var(--brand);outline-offset:-3px}
+.bdt-strip {
+  display:flex; min-width:0; height:100%; align-items:stretch; overflow-x:auto;
+  overflow-y:hidden; scrollbar-width:none; overscroll-behavior-x:contain;
+  border-left:1px solid var(--rule); container-type:normal;
+}
+.bdt-strip::-webkit-scrollbar{display:none}
+.bdt-tab {
+  display:flex; align-items:center; flex:none; position:relative; padding-right:5px;
+  max-width:min(212px,100%); border-right:1px solid var(--rule);
+}
+.bdt-tab:hover,.bdt-root :is(.bdt-add,.bdt-trigger):hover{
+  color:var(--ink); background:color-mix(in srgb,var(--ink) 4%,var(--soft));
+}
+.bdt-tab.bdt-active{color:var(--ink);background:var(--panel);font-weight:550}
+.bdt-active::after{
+  position:absolute;content:"";bottom:0;left:0;right:0;height:2px;
+  background:var(--brand);pointer-events:none;
+}
+.bdt-root .bdt-open {
+  min-width:0; flex:1; align-self:stretch; padding:0 7px 0 13px;
+  color:inherit; text-decoration:none;
+}
+.bdt-open span,.bdt-trigger span,.bdt-menu button span{
+  min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;
+}
+.bdt-active .bdt-open svg,.bdt-menu button[aria-pressed=true] svg{color:var(--brand)}
+.bdt-close,.bdt-add,.bdt-trigger{flex:none;color:var(--muted);height:30px;border-radius:5px}
+.bdt-close{width:24px;height:24px}
+.bdt-root .bdt-close svg,.bdt-trigger svg:last-child{width:14px;height:14px}
+.bdt-close:hover{background:var(--rule);color:var(--ink)}
+.bdt-add{width:32px;margin-inline:4px}
+.bdt-trigger{margin-left:auto;padding-inline:7px;max-width:150px}
+.bdt-root .bdt-trigger[aria-expanded=true]{background:var(--rule);color:var(--ink)}
+.bdt-menu{
+  position:absolute;right:0;top:calc(100% + 5px);width:min(300px,calc(100vw - 24px));
+  max-height:min(490px,calc(100dvh - 66px));overflow:auto;overscroll-behavior:contain;
+  background:var(--panel);border:1px solid var(--rule);border-radius:10px;
+  color:var(--ink);box-shadow:0 10px 32px #12172b20,0 2px 6px #12172b0a;
+  padding:5px;z-index:24;overflow-wrap:anywhere;
+}
+.bdt-root .bdt-menu button{
+  width:100%;justify-content:flex-start;text-align:left;padding:8px 10px;
+  min-height:36px;border-radius:6px;gap:9px;font-size:.875rem;
+}
+.bdt-menu button span{flex:1}
+.bdt-menu button:hover,.bdt-menu button[aria-pressed=true]{background:var(--soft)}
+.bdt-menu :is(svg,small){color:var(--muted)}
+.bdt-divider{height:1px;background:var(--rule);margin:5px 0}
+.bdt-caption{font-size:.8rem;font-weight:600;color:var(--muted);padding:7px 10px 5px}
+.bdt-message{color:var(--muted);padding:8px 10px;line-height:1.5}
+.bdt-menu form label{display:block;font-weight:600;padding:9px 10px 0}
+.bdt-menu form input{
+  display:block;width:100%;font:inherit;font-weight:400;font-size:1rem;
+  padding:8px;margin-top:8px;border-radius:6px;background:var(--soft);
+  color:var(--ink);border:1px solid var(--rule);
+}
+.bdt-actions{display:flex;justify-content:flex-end;gap:6px;padding:8px}
+.bdt-root .bdt-actions button{width:auto}
+.bdt-root .bdt-actions button:last-child{background:var(--brand);color:var(--panel)}
+@media(max-width:960px){
+  .bdt-trigger span{display:none}
+  .bdt-root .bdt-trigger{gap:3px;padding-inline:5px}
+  .bdt-tab{max-width:min(178px,100%)}
+}
+@media(max-width:660px){
+  .bdt-root{position:static}
+  .bdt-menu{position:fixed;top:48px;right:10px}
+  .bdt-root .bdt-open{padding:0 4px 0 9px;gap:5px}
+  .bdt-close{width:30px;height:34px}
+  .bdt-tab{padding-right:1px}
+  .bdt-add,.bdt-trigger{width:32px;height:36px;margin-inline:0}
+  .bdt-root .bdt-trigger svg:last-child{display:none}
+  .bdt-menu button{min-height:40px}
+}
+@media(max-width:450px){.bdt-open svg{display:none}}
+@media print{.bdt-root{display:none}}

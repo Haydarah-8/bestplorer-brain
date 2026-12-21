@@ -1,0 +1,73 @@
+.diagram.dg{
+  --dg-line:color-mix(in srgb,var(--muted) 43%,var(--rule));
+  --dg-tip:color-mix(in srgb,var(--muted) 77%,var(--rule));
+  display:flex;flex-direction:column;background:var(--bg);min-width:0;
+  color:var(--ink);box-shadow:none;border:0;border-radius:0
+}
+.diagram.dg.dg-full{
+  position:fixed;inset:0;z-index:110;padding:12px clamp(10px,2vw,32px);
+  height:100dvh;background:var(--bg)
+}
+body:has(.diagram.dg-full){overflow:hidden}
+.diagram.dg button{font-family:inherit;letter-spacing:-.012em}
+.diagram.dg :is(.dg-header,.dg-controls,.dg-tabs,.dg-zoom){display:flex;align-items:center;gap:4px}
+.diagram.dg .dg-header,.diagram.dg .dg-controls{justify-content:space-between;flex:none;min-width:0;color:var(--muted)}
+.diagram.dg .dg-header{border-bottom:1px solid var(--rule);padding:0 0 7px}
+.diagram.dg .dg-tabs{position:relative;overflow:auto;scrollbar-width:none;padding:2px;gap:2px}
+.diagram.dg .dg-tabs::-webkit-scrollbar{display:none}
+.diagram.dg :is(.dg-header,.dg-controls) button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+  flex:none;min-width:32px;min-height:33px;padding:4px 8px;border:0;border-radius:5px;
+  font-size:13px;font-weight:540;color:var(--muted);background:none
+}
+.diagram.dg :is(.dg-header,.dg-controls) svg{width:16px;height:16px;stroke-width:1.7}
+.diagram.dg :is(.dg-header,.dg-controls) button:enabled:hover{color:var(--ink);background:var(--soft)}
+.diagram.dg .dg-tabs button[aria-pressed=true]{background:var(--tint);color:var(--brand);font-weight:630}
+.diagram.dg :focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.diagram.dg .dg-area{
+  min-height:0;height:clamp(340px,46vh,410px);overflow:auto;display:flex;position:relative;
+  overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;
+  background:transparent;cursor:grab;scroll-padding:16px
+}
+.diagram.dg.dg-only .dg-area{height:clamp(360px,52vh,490px)}
+.diagram.dg:is(.dg-dense,.dg-tall) .dg-area{height:clamp(360px,62vh,650px)}
+.diagram.dg.dg-full .dg-area{flex:1;height:auto}
+.diagram.dg .dg-area:active{cursor:grabbing}
+.diagram.dg .dg-size{flex:none;position:relative;margin:auto;overflow:clip}
+.diagram.dg .dg-stage{position:absolute;top:0;left:0;transform-origin:0 0;user-select:none}
+.diagram.dg .dg-stage>svg{position:absolute;inset:0;pointer-events:none;stroke-linejoin:round;stroke-linecap:round}
+.diagram.dg .dg-node{
+  display:flex;align-items:center;gap:10px;position:absolute;transform:translate(-50%,-50%);
+  border:1px solid var(--rule);border-radius:5px;padding:8px 12px;background:var(--bg);
+  color:var(--ink);text-align:left;box-shadow:none;line-height:1.25;white-space:normal
+}
+.diagram.dg .dg-node>svg{flex:none;width:18px;height:18px;color:var(--muted)}
+.diagram.dg .dg-node span{min-width:0}
+.diagram.dg .dg-node b{display:block;color:inherit;font-size:15px;letter-spacing:-.023em;line-height:1.2;font-weight:625}
+.diagram.dg .dg-node small{display:block;color:var(--muted);font-size:13px;line-height:1.2;margin:4px 0 0}
+.diagram.dg.dg-dense .dg-node{padding:6px 9px;gap:8px}
+.diagram.dg.dg-dense .dg-node b{font-size:14px;overflow-wrap:anywhere}
+.diagram.dg.dg-dense .dg-node small{font-size:12.5px;margin-top:3px}
+.diagram.dg .dg-stage:has(.dg-hub) .dg-node:not(.dg-hub){border-color:transparent}
+.diagram.dg .dg-stage:has(.dg-hub) .dg-node:not(.dg-hub)>svg{color:var(--brand);width:21px;height:21px}
+.diagram.dg .dg-hub{justify-content:center;gap:9px;background:var(--tint);border-color:transparent;color:var(--brand)}
+.diagram.dg .dg-hub b{font-size:17px;letter-spacing:-.04em}
+.diagram.dg .dg-hub>svg{width:23px;height:23px;color:inherit}
+.diagram.dg .dg-stage .dg-node.dg-dim{opacity:.57}
+.diagram.dg .dg-node:is(:hover,:focus-visible){background:var(--soft);color:var(--brand);border-color:var(--brand);opacity:1}
+.diagram.dg .dg-node:is(:hover,:focus-visible)>svg{color:var(--brand)}
+.diagram.dg .dg-controls{font-size:13px;padding:7px 0;border-block:1px solid var(--rule);gap:14px}
+.diagram.dg .dg-zoom{gap:1px;margin-left:auto;font-variant-numeric:tabular-nums}
+.diagram.dg .dg-zoom button:nth-child(2){min-width:54px}
+.diagram.dg .dg-zoom button:last-child{margin-left:5px}
+.diagram.dg .dg-area.dg-list{display:block;cursor:auto;padding:6px 0}
+.diagram.dg .dg-list .dg-node{width:100%;position:static;transform:none;border:0;background:transparent;justify-content:flex-start;padding:10px}
+.diagram.dg .dg-list .dg-node:hover{background:var(--soft)}
+@media(max-width:760px){
+  .diagram.dg .dg-tip{display:none}
+  .diagram.dg :is(.dg-header,.dg-controls) button{min-height:40px}
+  .diagram.dg .dg-controls{gap:3px}
+}
+@media print{
+  .diagram.dg :is(.dg-header,.dg-controls){display:none}
+}
